@@ -2,6 +2,6 @@
   "name": "cococam-player",
   "private": true,
   "dependencies": {
-    "hls.js": "1.7.4"
+    "hls.js": "1.7.5"
   }
 }
