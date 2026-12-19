@@ -12,7 +12,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund \
     && mkdir -p /opt/hls \
     && cp node_modules/hls.js/dist/hls.min.js node_modules/hls.js/LICENSE /opt/hls/
 
-FROM python:3.15-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc
+FROM python:3.15-slim-bookworm@sha256:d428c3e1e6af4165a84ceffa5ba351be8a15d54566dfc254aea8a94f50378aed
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN apt-get update && apt-get install --no-install-recommends -y ca-certificates ffmpeg \
     && rm -rf /var/lib/apt/lists/*
