@@ -1,3 +1,7 @@
+# 0.1.11
+
+- Publication automatique de l’image. [Code source de cette version](https://github.com/ozanges/cococam-ha/commit/cc4c8573e710c59d3955699d5a6fc5a6537ad66d).
+
 # 0.1.10
 
 - Publication automatique de l’image. [Code source de cette version](https://github.com/ozanges/cococam-ha/commit/06c245de068630c9cbde3faec5081741f14d3690).
