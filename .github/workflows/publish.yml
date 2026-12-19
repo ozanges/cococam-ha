@@ -93,7 +93,16 @@ jobs:
             -e PYTHONPATH=/opt/cococam -v "$PWD:/workspace:ro" -w /workspace \
             "$tag" python -m unittest discover -s tests -v
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "$tag"
+          for attempt in 1 2 3; do
+            if docker push "$tag"; then
+              exit 0
+            fi
+            if [[ "$attempt" == 3 ]]; then
+              exit 1
+            fi
+            echo "::warning::L’envoi à GHCR a échoué. Nouvelle tentative ($((attempt + 1))/3)."
+            sleep "$((attempt * 10))"
+          done
 
   manifest:
     needs: [plan, build]
